@@ -1,0 +1,52 @@
+@startuml use-case
+title Use Cases — Eneba Marketplace (MVP: Search / Product / Cart)
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #1F0A4D
+skinparam actor {
+  BackgroundColor #FAD318
+  BorderColor #FAD318
+  FontColor #FFFFFF
+}
+skinparam usecase {
+  BackgroundColor #351183
+  BorderColor #5825CC
+  FontColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #5825CC
+  FontColor #DCD8E6
+}
+skinparam ArrowColor #C5B1F1
+skinparam titleFontColor #FFFFFF
+
+actor "Visitor\n(anonymous)" as V
+
+rectangle "Eneba Marketplace (MVP)" {
+  usecase "Browse catalog" as UC1
+  usecase "Filter & sort catalog\n(platform, region, price)" as UC2
+  usecase "Search products\n(fuzzy, typo-tolerant)" as UC3
+  usecase "View product page" as UC4
+  usecase "Compare seller offers" as UC5
+  usecase "Add offer to cart" as UC6
+  usecase "View / edit cart\n(update qty, remove)" as UC7
+}
+
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC6
+V --> UC7
+
+UC4 ..> UC5 : <<include>>
+UC1 ..> UC4 : leads to
+UC3 ..> UC4 : leads to
+UC6 ..> UC7 : leads to
+
+note bottom
+  Deferred (ADR-0007): Checkout + payment,
+  Sign-in / account, Order history & key delivery.
+  Cart is anonymous (cart token) in the MVP.
+end note
+@enduml

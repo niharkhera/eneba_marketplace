@@ -1,0 +1,51 @@
+@startuml journey-product-cart
+title Journey — Product page then Add to cart (happy + alternate paths)
+skinparam backgroundColor #1F0A4D
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowColor #C5B1F1
+skinparam sequenceLifeLineBorderColor #5825CC
+skinparam participantBackgroundColor #351183
+skinparam participantBorderColor #5825CC
+skinparam noteBackgroundColor #2C0E6C
+skinparam noteBorderColor #FAD318
+skinparam sequenceGroupBorderColor #FAD318
+
+actor Visitor
+participant "React SPA" as SPA
+participant "Go API" as API
+database "Postgres" as DB
+
+Visitor -> SPA : open /product/cyber-quest
+SPA -> API : GET /products/cyber-quest
+
+alt HAPPY — product exists
+  API -> DB : SELECT product + images
+  DB --> API : product
+  API --> SPA : 200 product
+  SPA -> API : GET /products/cyber-quest/listings?sort=price_asc
+  API -> DB : SELECT listings JOIN seller, region, available key count
+  DB --> API : listings
+  API --> SPA : 200 listings[...]
+  SPA --> Visitor : details + seller-listings table
+  Visitor -> SPA : Add listing 90017 (qty 1)
+  SPA -> API : POST /carts/{cartId}/items {listingId, qty}
+  alt HAPPY — stock available
+    API -> DB : count available keys for listing 90017
+    DB --> API : stock = 34
+    API -> DB : insert / increment cart_item
+    API --> SPA : 200 cart { items, subtotal }
+    SPA --> Visitor : cart badge +1, confirmation
+  else ALTERNATE — out of stock
+    API -> DB : count available keys
+    DB --> API : stock = 0
+    API --> SPA : 409 { error: insufficient_stock }
+    SPA --> Visitor : "Sold out here — choose another seller"
+  else ALTERNATE — listing missing
+    API --> SPA : 404 { error: listing_not_found }
+    SPA --> Visitor : refresh the listings table
+  end
+else ALTERNATE — product missing
+  API --> SPA : 404 { error: product_not_found }
+  SPA --> Visitor : "Product not found" empty state
+end
+@enduml

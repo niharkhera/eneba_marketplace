@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wireframe — Search (left filter rail + grid)</title>
+<style>
+  :root{--brand:#4618AC;--strong:#5825CC;--cta:#FAD318;--ctat:#1F0A4D;--bg:#1F0A4D;--bg2:#180839;
+    --raised:#2C0E6C;--overlay:#351183;--text:#fff;--muted:#B3AAC9;--line:rgba(255,255,255,.12);
+    --success:#23C299;--sale:#D32252}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Metropolis",Arial,sans-serif;color:var(--text);
+    background:radial-gradient(1100px 500px at 50% -200px,#3a1a7a,var(--bg) 55%,var(--bg2))}
+  .xmas{background:repeating-linear-gradient(135deg,var(--sale) 0 18px,#b71c42 18px 36px);
+    text-align:center;font-weight:800;padding:7px;border-bottom:3px solid var(--cta);font-size:13px}
+  header.top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--brand)}
+  .logo{font-weight:900;letter-spacing:1px;font-size:20px}.logo::after{content:" 🎅"}
+  .search{flex:1;max-width:620px;background:#fff;color:#333;border-radius:8px;height:40px;
+    display:flex;align-items:center;padding:0 14px}
+  .cart{background:var(--cta);color:var(--ctat);border-radius:8px;padding:9px 14px;font-weight:800}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 20px}
+  .crumbs{color:var(--muted);font-size:13px;margin:6px 0 14px}
+  .did{background:var(--overlay);border:1px dashed var(--cta);border-radius:8px;padding:10px 14px;margin-bottom:16px}
+  .did b{color:var(--cta)}
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:20px}
+  .rail{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:16px;align-self:start}
+  .rail h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .grp{border-top:1px solid var(--line);padding:12px 0}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0;color:var(--text)}
+  .chk input{accent-color:var(--cta)}
+  .rng{display:flex;gap:8px}.rng input{width:100%;background:#fff;border:0;border-radius:6px;padding:6px}
+  .toolbar{display:flex;align-items:center;margin-bottom:14px;gap:12px}
+  .count{color:var(--muted);font-size:14px}
+  .sort{margin-left:auto;background:var(--raised);border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .cover{aspect-ratio:3/4;background:linear-gradient(135deg,#4a2bb0,#2c0e6c);position:relative}
+  .badge{position:absolute;top:8px;left:8px;background:var(--sale);font-size:11px;font-weight:800;padding:3px 7px;border-radius:5px}
+  .badge.g{background:var(--success);color:#06241c}
+  .cbody{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ttl{font-size:14px;font-weight:700;line-height:1.2}
+  .meta{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .price{color:var(--cta);font-weight:800}
+  .strike{color:var(--muted);text-decoration:line-through;font-size:12px;margin-left:6px}
+  .add{margin-top:auto;background:var(--cta);color:var(--ctat);border:0;border-radius:8px;padding:8px;font-weight:800;cursor:pointer}
+  .add::before{content:"🎁 "}
+  .pager{display:flex;gap:6px;justify-content:center;margin:22px 0}
+  .pg{background:var(--raised);border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px 12px}
+  .pg.on{background:var(--cta);color:var(--ctat);font-weight:800;border-color:var(--cta)}
+  .tag{display:inline-block;background:var(--overlay);border:1px solid var(--line);border-radius:999px;font-size:11px;padding:3px 9px;color:var(--muted)}
+  .wmark{color:var(--muted);font-size:12px;text-align:center;margin:10px 0 24px}
+</style>
+</head>
+<body>
+<div class="xmas">❄ 🎄 Holiday Sale — up to 90% off keys ❄</div>
+<header class="top"><span class="logo">ENEBA</span>
+  <div class="search">🔎&nbsp; cybr qwest</div><span class="cart">🛒 Cart · 2</span></header>
+<div class="wrap">
+  <div class="crumbs">Home › Search</div>
+  <div class="did">Showing results for <b>cyber quest</b> — did you mean this? <span class="tag">cyber quest</span> <span class="tag">cyber quest 2</span> <span class="tag">cyberpunk</span></div>
+
+  <div class="layout">
+    <aside class="rail">
+      <h3>Filters</h3>
+      <div class="grp"><strong>Platform</strong>
+        <label class="chk"><input type="checkbox" checked> Steam</label>
+        <label class="chk"><input type="checkbox"> Xbox</label>
+        <label class="chk"><input type="checkbox"> PlayStation</label></div>
+      <div class="grp"><strong>Region</strong>
+        <label class="chk"><input type="checkbox" checked> EU</label>
+        <label class="chk"><input type="checkbox"> Global</label>
+        <label class="chk"><input type="checkbox"> US</label></div>
+      <div class="grp"><strong>Category</strong>
+        <label class="chk"><input type="checkbox"> RPG</label>
+        <label class="chk"><input type="checkbox"> Shooter</label></div>
+      <div class="grp"><strong>Price (€)</strong>
+        <div class="rng"><input placeholder="min"><input placeholder="max"></div></div>
+    </aside>
+
+    <section>
+      <div class="toolbar"><span class="count">142 results</span>
+        <select class="sort"><option>Sort: Newest</option><option>Price ↑</option><option>Price ↓</option><option>Name</option></select></div>
+      <div class="grid">
+        <div class="card"><div class="cover"><span class="badge">-25%</span></div><div class="cbody"><div class="ttl">Cyber Quest</div><div class="meta">Steam · EU · 7 sellers</div><div class="price">€19.99<span class="strike">€26.99</span></div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"><span class="badge g">In stock</span></div><div class="cbody"><div class="ttl">Snow Racer</div><div class="meta">Xbox · Global</div><div class="price">€9.49</div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"></div><div class="cbody"><div class="ttl">Festive Farm</div><div class="meta">Steam · EU</div><div class="price">€3.20</div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"><span class="badge">-40%</span></div><div class="cbody"><div class="ttl">Arctic Ops</div><div class="meta">PSN · EU</div><div class="price">€12.00</div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"></div><div class="cbody"><div class="ttl">Pixel Saga</div><div class="meta">Steam · Global</div><div class="price">€24.00</div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"><span class="badge">-10%</span></div><div class="cbody"><div class="ttl">Holiday Heist</div><div class="meta">Xbox · EU</div><div class="price">€5.00</div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"><span class="badge g">New</span></div><div class="cbody"><div class="ttl">Frost Legends</div><div class="meta">Steam · EU</div><div class="price">€29.99</div><button class="add">Add</button></div></div>
+        <div class="card"><div class="cover"></div><div class="cbody"><div class="ttl">Gift Card €20</div><div class="meta">Global</div><div class="price">€20.00</div><button class="add">Add</button></div></div>
+      </div>
+      <div class="pager"><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span></div>
+    </section>
+  </div>
+  <p class="wmark">WIREFRAME · Search (left filter rail + grid) · placeholder content · Eneba palette + holiday theme</p>
+</div>
+</body></html>

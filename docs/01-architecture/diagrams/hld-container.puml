@@ -1,0 +1,69 @@
+@startuml hld-container
+title HLD — Container / Component View (MVP)
+skinparam shadowing false
+skinparam backgroundColor #1F0A4D
+skinparam titleFontColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam actor {
+  BackgroundColor #FAD318
+  BorderColor #FAD318
+  FontColor #FFFFFF
+}
+skinparam node {
+  BackgroundColor #2C0E6C
+  BorderColor #5825CC
+  FontColor #DCD8E6
+}
+skinparam package {
+  BackgroundColor #2C0E6C
+  BorderColor #FAD318
+  FontColor #FFFFFF
+}
+skinparam component {
+  BackgroundColor #351183
+  BorderColor #5825CC
+  FontColor #FFFFFF
+}
+skinparam database {
+  BackgroundColor #351183
+  BorderColor #23C299
+  FontColor #FFFFFF
+}
+skinparam ArrowColor #C5B1F1
+skinparam ArrowFontColor #DCD8E6
+
+actor "Visitor\n(browser)" as user
+
+node "Vercel (free tier)" as vercel {
+  [React + TypeScript SPA\n(Vite)\n- Store, Search, Product, Cart views] as fe
+}
+
+node "Render (free tier)" as render {
+  package "Go REST API  (modular monolith)" as api {
+    [HTTP router + middleware\n(CORS, logging, errors)] as http
+    [Catalog module] as cat
+    [Search module\n(pg_trgm / similarity)] as search
+    [Product + Listings module] as prod
+    [Cart module\n(anonymous cart token)] as cart
+  }
+}
+
+database "PostgreSQL (Neon, free)\npg_trgm extension\nproducts, sellers, listings,\nactivation_keys, carts, cart_items" as db
+
+user --> fe : HTTPS
+fe --> http : REST / JSON  (/api/v1)
+http --> cat
+http --> search
+http --> prod
+http --> cart
+cat --> db
+search --> db
+prod --> db
+cart --> db
+
+note bottom of api
+  One deployable Go binary. Modules are internal
+  packages with clean boundaries (could be split
+  into services later). Config & secrets via env vars.
+end note
+@enduml

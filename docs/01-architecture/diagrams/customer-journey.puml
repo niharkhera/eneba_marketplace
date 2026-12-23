@@ -1,0 +1,40 @@
+@startuml customer-journey
+title Customer Journey — MVP (Search / Product / Cart)
+skinparam shadowing false
+skinparam backgroundColor #1F0A4D
+skinparam titleFontColor #FFFFFF
+skinparam activity {
+  BackgroundColor #351183
+  BorderColor #5825CC
+  FontColor #FFFFFF
+  DiamondBackgroundColor #2C0E6C
+  DiamondBorderColor #FAD318
+  DiamondFontColor #FFFFFF
+  StartColor #FAD318
+  EndColor #D32252
+  ArrowColor #C5B1F1
+}
+
+start
+:Visitor lands on store / catalog;
+if (Knows what they want?) then (yes -> search)
+  :Type query in app-wide search bar;
+  :See fuzzy-matched results\n(tolerates typos & partial names);
+else (no -> browse)
+  :Browse catalog;
+  :Filter by platform / region / price,\nsort & paginate;
+endif
+:Open a product page;
+:Read details; compare offers\nfrom multiple sellers;
+:Pick the best offer (price / seller);
+:Add offer to cart;
+:Open cart;
+:Review items, quantities & total;
+stop
+
+note right
+  Next scope (ADR-0007):
+  Checkout -> simulated payment -> key delivery,
+  then Auth + order history.
+end note
+@enduml

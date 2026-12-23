@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eneba Wireframes — Holiday Edition</title>
+<style>
+  :root{
+    --brand:#4618AC; --brand-strong:#5825CC; --cta:#FAD318; --cta-text:#1F0A4D;
+    --bg:#1F0A4D; --bg2:#180839; --raised:#2C0E6C; --overlay:#351183;
+    --text:#FFFFFF; --muted:#B3AAC9; --line:rgba(255,255,255,.12);
+    --success:#23C299; --sale:#D32252; --radius:8px;
+    --xred:#D32252; --xgreen:#23C299; --gold:#FAD318;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Metropolis",Arial,Helvetica,sans-serif;background:
+    radial-gradient(1200px 600px at 50% -200px,#3a1a7a 0%,var(--bg) 55%,var(--bg2) 100%);
+    color:var(--text);min-height:100vh}
+  a{color:inherit}
+  /* festive top banner */
+  .xmas{position:sticky;top:0;z-index:5;background:
+    repeating-linear-gradient(135deg,var(--xred) 0 18px,#b71c42 18px 36px);
+    color:#fff;text-align:center;font-weight:800;letter-spacing:.5px;
+    padding:8px;font-size:14px;border-bottom:3px solid var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px}
+  h1{font-size:26px;margin:14px 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .legend{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 16px;font-size:13px;color:var(--muted);margin-bottom:22px}
+  .legend b{color:var(--gold)}
+  /* tabs (CSS only) */
+  .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  .tabs input{display:none}
+  .tabs label{cursor:pointer;padding:10px 18px;border-radius:999px;background:var(--raised);
+    border:1px solid var(--line);font-weight:700;font-size:14px}
+  #t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3]{
+    background:var(--cta);color:var(--cta-text);border-color:var(--cta)}
+  .panel{display:none}
+  #t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3{display:block}
+  /* variant card */
+  .variant{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;
+    padding:16px;margin-bottom:22px}
+  .vhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .vnum{background:var(--gold);color:var(--cta-text);font-weight:900;width:30px;height:30px;
+    border-radius:50%;display:grid;place-items:center;flex:none}
+  .vtitle{font-weight:800;font-size:16px}
+  .vdesc{color:var(--muted);font-size:13px;margin-left:auto;max-width:52%;text-align:right}
+  /* browser frame + mock */
+  .frame{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#120630;border-bottom:1px solid var(--line)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#555}
+  .mock{padding:12px;display:grid;gap:10px}
+  /* mini site header */
+  .mh{display:flex;align-items:center;gap:10px;background:var(--brand);border-radius:6px;padding:8px 10px}
+  .logo{font-weight:900;letter-spacing:1px}.logo::after{content:" 🎅"}
+  .search{flex:1;background:#fff;border-radius:6px;height:26px;display:flex;align-items:center;
+    padding:0 10px;color:#777;font-size:12px}
+  .cartbtn{background:var(--cta);color:var(--cta-text);border-radius:6px;padding:5px 10px;font-weight:800;font-size:12px}
+  /* skeleton bits */
+  .ph{background:rgba(255,255,255,.10);border-radius:4px;height:10px}
+  .ph.s{width:40%}.ph.m{width:65%}.ph.l{width:90%}
+  .thumb{background:linear-gradient(135deg,#4a2bb0,#2c0e6c);border-radius:6px;position:relative;min-height:70px}
+  .ribbon{position:absolute;top:6px;left:6px;background:var(--xred);color:#fff;font-size:10px;
+    font-weight:800;padding:2px 6px;border-radius:4px}
+  .ribbon.green{background:var(--xgreen);color:#0a2a22}
+  .price{color:var(--gold);font-weight:800;font-size:13px}
+  .strike{color:var(--muted);text-decoration:line-through;font-size:11px;margin-left:5px}
+  .cta{background:var(--cta);color:var(--cta-text);border-radius:6px;text-align:center;
+    font-weight:800;font-size:11px;padding:6px}.cta::before{content:"🎁 "}
+  .chip{background:var(--overlay);border:1px solid var(--line);border-radius:999px;font-size:10px;
+    padding:3px 9px;color:var(--muted)}
+  .tag{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:6px}
+  .rail{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:8px}
+  .row{display:flex;align-items:center;gap:8px}
+  .snow{color:var(--gold)}
+  .grid{display:grid;gap:8px}
+  .g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1fr 1fr}
+  table.wf{width:100%;border-collapse:collapse;font-size:11px}
+  table.wf td,table.wf th{border:1px solid var(--line);padding:6px;text-align:left;color:var(--muted)}
+  .note{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+  .did{background:var(--overlay);border:1px dashed var(--gold);border-radius:6px;padding:6px 10px;
+    font-size:12px;color:var(--text)}
+  .did b{color:var(--gold)}
+  .sticky-tag{font-size:9px;color:var(--xgreen);font-weight:800;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="xmas">❄ 🎄 ENEBA HOLIDAY WIREFRAMES — pick one layout per page ❄ 🎁</div>
+<div class="wrap">
+  <h1>Wireframes — Holiday Edition <span class="snow">❄</span></h1>
+  <p class="sub">Low/mid-fidelity layout options for the MVP pages. Eneba dark palette + Christmas overlay (red garland, gold gifts, green "in stock"). Scope: Search · Product · Cart.</p>
+  <div class="legend">How to review: open each tab, compare the <b>5 numbered options</b>, and tell me the winner per page (e.g. <b>Search 2, Product 4, Cart 1</b>). You can also mix ideas ("Product 4 but offers as a table like Product 3").</div>
+
+  <input type="radio" name="tab" id="t1" checked>
+  <input type="radio" name="tab" id="t2">
+  <input type="radio" name="tab" id="t3">
+  <div class="tabs">
+    <label for="t1">🔎 Search</label>
+    <label for="t2">🛍️ Product page</label>
+    <label for="t3">🛒 Cart</label>
+  </div>
+
+  <!-- ============ SEARCH ============ -->
+  <section class="panel" id="p1">
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">1</div><div class="vtitle">Left filter rail + product grid</div>
+      <div class="vdesc">Classic Eneba. Persistent filters on the left, 4-up card grid. Best for desktop browsing.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search">cyber quest ❄</span><span class="cartbtn">🛒 2</span></div>
+          <div class="did">Results for “cybr qwest” — <b>did you mean “cyber quest”?</b></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:10px">
+            <div class="rail"><div class="tag">Filters</div><div class="chip">Platform</div><div class="ph l"></div><div class="ph m"></div><div class="chip">Region</div><div class="ph m"></div><div class="chip">Price</div><div class="ph l"></div></div>
+            <div class="grid g4">
+              <div class="card"><div class="thumb"><span class="ribbon">-25%</span></div><div class="ph m"></div><div class="price">€19.99<span class="strike">€26</span></div><div class="cta">Add</div></div>
+              <div class="card"><div class="thumb"><span class="ribbon green">In stock</span></div><div class="ph m"></div><div class="price">€9.49</div><div class="cta">Add</div></div>
+              <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€3.20</div><div class="cta">Add</div></div>
+              <div class="card"><div class="thumb"><span class="ribbon">-40%</span></div><div class="ph m"></div><div class="price">€12.00</div><div class="cta">Add</div></div>
+            </div>
+          </div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">2</div><div class="vtitle">Top filter bar + grid</div>
+      <div class="vdesc">Filters as a horizontal chip/dropdown bar. More room for results; friendlier on tablets.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search">cyber quest</span><span class="cartbtn">🛒 2</span></div>
+          <div class="row"><span class="chip">Platform ▾</span><span class="chip">Region ▾</span><span class="chip">Price ▾</span><span class="chip">Sort: Price ↑ ▾</span><span class="tag" style="margin-left:auto">142 results</span></div>
+          <div class="grid g4">
+            <div class="card"><div class="thumb"><span class="ribbon">-25%</span></div><div class="ph m"></div><div class="price">€19.99</div><div class="cta">Add</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€9.49</div><div class="cta">Add</div></div>
+            <div class="card"><div class="thumb"><span class="ribbon green">Hot</span></div><div class="ph m"></div><div class="price">€3.20</div><div class="cta">Add</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€12.00</div><div class="cta">Add</div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">3</div><div class="vtitle">Left filters + detailed list rows</div>
+      <div class="vdesc">List instead of grid: each row shows more info (platform, region, lowest offer, seller count). Great for comparison.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search">cyber quest</span><span class="cartbtn">🛒 2</span></div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:10px">
+            <div class="rail"><div class="tag">Filters</div><div class="ph l"></div><div class="ph m"></div><div class="ph l"></div><div class="ph s"></div></div>
+            <div class="grid">
+              <div class="card" style="grid-template-columns:70px 1fr auto;align-items:center"><div class="thumb" style="min-height:50px"></div><div><div class="ph m"></div><div class="row" style="margin-top:6px"><span class="chip">Steam</span><span class="chip">EU</span><span class="tag">7 offers</span></div></div><div style="text-align:right"><div class="price">€19.99</div><div class="cta" style="margin-top:6px">View</div></div></div>
+              <div class="card" style="grid-template-columns:70px 1fr auto;align-items:center"><div class="thumb" style="min-height:50px"><span class="ribbon">-40%</span></div><div><div class="ph m"></div><div class="row" style="margin-top:6px"><span class="chip">Xbox</span><span class="chip">Global</span><span class="tag">3 offers</span></div></div><div style="text-align:right"><div class="price">€12.00</div><div class="cta" style="margin-top:6px">View</div></div></div>
+            </div>
+          </div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">4</div><div class="vtitle">Collapsible filter drawer + dense grid</div>
+      <div class="vdesc">Mobile-first. Filters hidden behind a “Filters” button; dense 3-up grid maximizes products on small screens.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search">cyber</span><span class="cartbtn">🛒</span></div>
+          <div class="row"><span class="chip" style="background:var(--cta);color:var(--cta-text);font-weight:800">⚙ Filters</span><span class="chip">Sort ▾</span><span class="tag" style="margin-left:auto">142</span></div>
+          <div class="grid g3">
+            <div class="card"><div class="thumb"><span class="ribbon">-25%</span></div><div class="ph m"></div><div class="price">€19.99</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€9.49</div></div>
+            <div class="card"><div class="thumb"><span class="ribbon green">New</span></div><div class="ph m"></div><div class="price">€3.20</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€12.00</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€24.00</div></div>
+            <div class="card"><div class="thumb"><span class="ribbon">-10%</span></div><div class="ph m"></div><div class="price">€5.00</div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">5</div><div class="vtitle">Search-first hero + fuzzy spotlight</div>
+      <div class="vdesc">Puts the typo-tolerant search front and centre with a big “did you mean” + suggestions, then results. Showcases the standout feature.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div style="background:var(--overlay);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+            <div class="search" style="margin:0 auto;max-width:70%">cybr qwest ❄</div>
+            <div class="did" style="margin-top:8px;display:inline-block">Showing results for <b>cyber quest</b> · <span class="snow">did you mean this?</span></div>
+            <div class="row" style="justify-content:center;margin-top:8px"><span class="chip">cyber quest</span><span class="chip">cyber quest 2</span><span class="chip">cyberpunk</span></div>
+          </div>
+          <div class="grid g4">
+            <div class="card"><div class="thumb"><span class="ribbon">98% match</span></div><div class="ph m"></div><div class="price">€19.99</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€9.49</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€3.20</div></div>
+            <div class="card"><div class="thumb"></div><div class="ph m"></div><div class="price">€12.00</div></div>
+          </div>
+        </div></div>
+    </div>
+
+  </section>
+
+  <!-- ============ PRODUCT ============ -->
+  <section class="panel" id="p2">
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">1</div><div class="vtitle">Gallery left / details right + offers table below</div>
+      <div class="vdesc">Media on the left, title/price/key facts on the right, full seller-offers comparison table underneath.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div class="grid g2">
+            <div class="thumb" style="min-height:120px"><span class="ribbon">🎄 -25%</span></div>
+            <div class="card"><div class="ph l"></div><div class="row"><span class="chip">Steam</span><span class="chip">EU</span></div><div class="price" style="font-size:18px">€19.99<span class="strike">€26.99</span></div><div class="cta">Add best offer to cart</div><div class="tag">7 sellers · from €19.99</div></div>
+          </div>
+          <div class="tag">Compare offers</div>
+          <table class="wf"><tr><th>Seller</th><th>Rating</th><th>Stock</th><th>Price</th><th></th></tr>
+            <tr><td>KeyVault</td><td>4.8★</td><td class="sticky-tag">34 ✓</td><td class="price">€19.99</td><td><span class="cta">Add</span></td></tr>
+            <tr><td>GameHub</td><td>4.6★</td><td class="sticky-tag">12 ✓</td><td class="price">€21.50</td><td><span class="cta">Add</span></td></tr>
+            <tr><td>PixelKeys</td><td>4.9★</td><td class="sticky-tag">5 ✓</td><td class="price">€22.00</td><td><span class="cta">Add</span></td></tr>
+          </table>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">2</div><div class="vtitle">Sticky buy-box rail (right)</div>
+      <div class="vdesc">Media + description scroll on the left; a sticky right rail holds the best offer + the offers list always in view.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div style="display:grid;grid-template-columns:1fr 200px;gap:10px">
+            <div class="grid"><div class="thumb" style="min-height:90px"></div><div class="ph l"></div><div class="ph l"></div><div class="ph m"></div></div>
+            <div class="rail"><span class="sticky-tag">● sticky</span><div class="ph m"></div><div class="price" style="font-size:18px">€19.99</div><div class="cta">Add to cart</div><div class="tag">Other offers</div><div class="row" style="justify-content:space-between"><span class="chip">GameHub</span><span class="price">€21.50</span></div><div class="row" style="justify-content:space-between"><span class="chip">PixelKeys</span><span class="price">€22.00</span></div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">3</div><div class="vtitle">Full-width hero + centered offers comparison</div>
+      <div class="vdesc">Big cinematic hero banner, then the multi-seller comparison table as the page’s centrepiece. Offer-comparison forward.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div class="thumb" style="min-height:90px;display:flex;align-items:flex-end;padding:10px"><div><div class="ph l" style="width:180px;background:rgba(255,255,255,.3)"></div><div class="price" style="font-size:18px;margin-top:6px">from €19.99</div></div><span class="ribbon">🎅 Holiday pick</span></div>
+          <table class="wf"><tr><th>Seller</th><th>Region</th><th>Delivery</th><th>Stock</th><th>Price</th><th></th></tr>
+            <tr><td>KeyVault</td><td>EU</td><td>Instant key</td><td class="sticky-tag">34 ✓</td><td class="price">€19.99</td><td><span class="cta">Add</span></td></tr>
+            <tr><td>GameHub</td><td>Global</td><td>Instant key</td><td class="sticky-tag">12 ✓</td><td class="price">€21.50</td><td><span class="cta">Add</span></td></tr>
+          </table>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">4</div><div class="vtitle">Tabbed: Overview / Offers / Details</div>
+      <div class="vdesc">Compact summary header; content split into tabs. Keeps long pages tidy; “Offers” tab is the comparison.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div class="row"><div class="thumb" style="width:90px;min-height:60px"></div><div><div class="ph m"></div><div class="price" style="margin-top:6px">€19.99 · 7 sellers</div></div><div class="cta" style="margin-left:auto;align-self:center">Add best</div></div>
+          <div class="row"><span class="chip" style="background:var(--cta);color:var(--cta-text);font-weight:800">Overview</span><span class="chip">Offers (7)</span><span class="chip">Details</span></div>
+          <div class="card"><div class="ph l"></div><div class="ph l"></div><div class="ph m"></div></div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">5</div><div class="vtitle">Two-column: media+desc left, offers accordion right</div>
+      <div class="vdesc">Best-offer card pinned top-right with an expandable accordion of all sellers; description and gallery fill the left.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div style="display:grid;grid-template-columns:1fr 220px;gap:10px">
+            <div class="grid"><div class="thumb" style="min-height:80px"></div><div class="row"><div class="thumb" style="width:40px;min-height:36px"></div><div class="thumb" style="width:40px;min-height:36px"></div><div class="thumb" style="width:40px;min-height:36px"></div></div><div class="ph l"></div><div class="ph m"></div></div>
+            <div class="rail"><div class="tag">Best offer 🎁</div><div class="price" style="font-size:18px">€19.99</div><div class="cta">Add to cart</div><div style="border-top:1px solid var(--line);padding-top:6px"><div class="row" style="justify-content:space-between"><span class="chip">KeyVault ▾</span><span class="price">€19.99</span></div><div class="row" style="justify-content:space-between"><span class="chip">GameHub ▾</span><span class="price">€21.50</span></div><div class="row" style="justify-content:space-between"><span class="chip">PixelKeys ▾</span><span class="price">€22.00</span></div></div></div>
+          </div>
+        </div></div>
+    </div>
+
+  </section>
+
+  <!-- ============ CART ============ -->
+  <section class="panel" id="p3">
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">1</div><div class="vtitle">Two-column: items left, sticky summary right</div>
+      <div class="vdesc">The e-commerce standard. Line items on the left, an order-summary card sticky on the right with the total + CTA.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div style="display:grid;grid-template-columns:1fr 200px;gap:10px">
+            <div class="grid">
+              <div class="card" style="grid-template-columns:50px 1fr auto;align-items:center"><div class="thumb" style="min-height:40px"></div><div><div class="ph m"></div><div class="tag">KeyVault · Steam EU</div></div><div style="text-align:right"><div class="price">€19.99</div><div class="row" style="justify-content:flex-end"><span class="chip">− 1 +</span><span class="chip">🗑</span></div></div></div>
+              <div class="card" style="grid-template-columns:50px 1fr auto;align-items:center"><div class="thumb" style="min-height:40px"></div><div><div class="ph m"></div><div class="tag">GameHub · Xbox</div></div><div style="text-align:right"><div class="price">€12.00</div><div class="row" style="justify-content:flex-end"><span class="chip">− 1 +</span><span class="chip">🗑</span></div></div></div>
+            </div>
+            <div class="rail"><span class="sticky-tag">● summary</span><div class="row" style="justify-content:space-between"><span class="tag">Subtotal</span><span class="ph s"></span></div><div class="row" style="justify-content:space-between"><span>Total</span><span class="price" style="font-size:16px">€31.99</span></div><div class="cta">Checkout 🎄</div></div>
+          </div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">2</div><div class="vtitle">Single column, summary at the bottom</div>
+      <div class="vdesc">Mobile-friendly stacked flow: items, then a summary block, then checkout. One clear reading order.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div class="card" style="grid-template-columns:50px 1fr auto;align-items:center"><div class="thumb" style="min-height:40px"></div><div><div class="ph m"></div><div class="tag">KeyVault</div></div><div class="price">€19.99</div></div>
+          <div class="card" style="grid-template-columns:50px 1fr auto;align-items:center"><div class="thumb" style="min-height:40px"></div><div><div class="ph m"></div><div class="tag">GameHub</div></div><div class="price">€12.00</div></div>
+          <div class="rail"><div class="row" style="justify-content:space-between"><span>Total</span><span class="price" style="font-size:16px">€31.99</span></div><div class="cta">Proceed to checkout 🎁</div></div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">3</div><div class="vtitle">Table layout</div>
+      <div class="vdesc">Spreadsheet-style: product · seller · unit price · qty · line total. Dense and scannable for multi-item carts.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <table class="wf"><tr><th>Product</th><th>Seller</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
+            <tr><td>Cyber Quest</td><td>KeyVault</td><td class="price">€19.99</td><td>1</td><td class="price">€19.99</td><td>🗑</td></tr>
+            <tr><td>Snow Racer</td><td>GameHub</td><td class="price">€12.00</td><td>1</td><td class="price">€12.00</td><td>🗑</td></tr>
+          </table>
+          <div class="row" style="justify-content:flex-end;gap:12px"><span>Total <b class="price">€31.99</b></span><span class="cta">Checkout 🎄</span></div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">4</div><div class="vtitle">Cards + floating summary bar</div>
+      <div class="vdesc">Each item is a card; a total + checkout bar floats fixed at the bottom. Very mobile/thumb-friendly.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock" style="position:relative;padding-bottom:42px">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div class="grid g2">
+            <div class="card"><div class="thumb" style="min-height:50px"></div><div class="ph m"></div><div class="price">€19.99</div><div class="row"><span class="chip">− 1 +</span><span class="chip">🗑</span></div></div>
+            <div class="card"><div class="thumb" style="min-height:50px"></div><div class="ph m"></div><div class="price">€12.00</div><div class="row"><span class="chip">− 1 +</span><span class="chip">🗑</span></div></div>
+          </div>
+          <div style="position:absolute;left:12px;right:12px;bottom:8px;background:var(--cta);color:var(--cta-text);border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px"><span>Total €31.99</span><span>🎁 Checkout →</span></div>
+        </div></div>
+    </div>
+
+    <div class="variant">
+      <div class="vhead"><div class="vnum">5</div><div class="vtitle">Stepper (Cart → Checkout → Done)</div>
+      <div class="vdesc">A progress stepper at the top frames the cart as step 1 of a flow. Sets up the deferred checkout cleanly.</div></div>
+      <div class="frame"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="mock">
+          <div class="mh"><span class="logo">ENEBA</span><span class="search"></span><span class="cartbtn">🛒 2</span></div>
+          <div class="row" style="justify-content:center;gap:14px"><span class="chip" style="background:var(--cta);color:var(--cta-text);font-weight:800">1 · Cart</span><span class="snow">—</span><span class="chip">2 · Checkout</span><span class="snow">—</span><span class="chip">3 · Key 🔑</span></div>
+          <div style="display:grid;grid-template-columns:1fr 200px;gap:10px">
+            <div class="grid"><div class="card" style="grid-template-columns:50px 1fr auto;align-items:center"><div class="thumb" style="min-height:40px"></div><div class="ph m"></div><div class="price">€19.99</div></div><div class="card" style="grid-template-columns:50px 1fr auto;align-items:center"><div class="thumb" style="min-height:40px"></div><div class="ph m"></div><div class="price">€12.00</div></div></div>
+            <div class="rail"><div class="row" style="justify-content:space-between"><span>Total</span><span class="price">€31.99</span></div><div class="cta">Continue →</div></div>
+          </div>
+        </div></div>
+    </div>
+
+  </section>
+
+  <p class="note">Wireframes are intentionally low/mid-fidelity — spacing, imagery and copy are placeholders. Colors follow the extracted Eneba tokens (see ../design-system.md) with a Christmas overlay.</p>
+</div>
+</body>
+</html>

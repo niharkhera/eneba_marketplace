@@ -1,0 +1,104 @@
+@startuml erd
+title LLD — Data Model (final, MVP)
+hide circle
+skinparam backgroundColor #1F0A4D
+skinparam defaultFontColor #FFFFFF
+skinparam linetype ortho
+skinparam ArrowColor #C5B1F1
+skinparam class {
+  BackgroundColor #351183
+  BorderColor #5825CC
+  AttributeFontColor #DCD8E6
+}
+skinparam note {
+  BackgroundColor #2C0E6C
+  BorderColor #D32252
+}
+
+entity "platform" as platform {
+  * id : smallint <<PK>>
+  --
+  name : varchar(128)
+}
+entity "region" as region {
+  * id : int <<PK>>
+  --
+  code : varchar(64) <<UK>>
+  name : varchar(128)
+}
+entity "category" as category {
+  * id : smallint <<PK>>
+  --
+  name : varchar(256)
+  tag : varchar(64)
+}
+entity "seller" as seller {
+  * id : int <<PK>>
+  --
+  name : varchar(256)
+  handle : varchar(64) <<UK>>
+  rating : numeric(2,1)
+  rating_count : int
+  is_active : boolean
+}
+entity "product" as product {
+  * id : int <<PK>>
+  --
+  tag : varchar(64) <<UK>>
+  title : varchar(256)
+  description : text
+  * platform_id : smallint <<FK>>
+  * category_id : smallint <<FK>>
+  attributes : json
+  created_at : timestamptz
+}
+entity "product_image" as product_image {
+  * id : int <<PK>>
+  --
+  * product_id : int <<FK>>
+  url : text
+  position : smallint
+}
+entity "listing" as listing {
+  * id : bigint <<PK>>
+  --
+  * product_id : int <<FK>>
+  * seller_id : int <<FK>>
+  * region_id : int <<FK>>
+  price : numeric(12,2)
+  currency : char(3)
+  created_at : timestamptz
+}
+entity "activation_key" as activation_key {
+  * id : bigint <<PK>>
+  --
+  * listing_id : bigint <<FK>>
+  code : text <<UK>>
+  status : text
+}
+entity "cart" as cart {
+  * id : int <<PK>>
+  --
+  token : text <<UK>>
+  created_at : timestamptz
+  expires_at : timestamptz
+}
+entity "cart_item" as cart_item {
+  * id : int <<PK>>
+  --
+  * cart_id : int <<FK>>
+  * listing_id : bigint <<FK>>
+  quantity : int
+  unit_price : numeric(12,2)
+}
+
+platform ||--o{ product
+category ||--o{ product
+product ||--o{ product_image
+product ||--o{ listing
+seller ||--o{ listing
+region ||--o{ listing
+listing ||--o{ activation_key
+listing ||--o{ cart_item
+cart ||--o{ cart_item
+@enduml

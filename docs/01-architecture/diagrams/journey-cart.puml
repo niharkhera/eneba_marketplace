@@ -1,0 +1,43 @@
+@startuml journey-cart
+title Journey — View / update cart (happy + alternate paths)
+skinparam backgroundColor #1F0A4D
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowColor #C5B1F1
+skinparam sequenceLifeLineBorderColor #5825CC
+skinparam participantBackgroundColor #351183
+skinparam participantBorderColor #5825CC
+skinparam noteBackgroundColor #2C0E6C
+skinparam noteBorderColor #FAD318
+skinparam sequenceGroupBorderColor #FAD318
+
+actor Visitor
+participant "React SPA" as SPA
+participant "Go API" as API
+database "Postgres" as DB
+
+Visitor -> SPA : open /cart
+SPA -> API : GET /carts/{cartId}  (header X-Cart-Token)
+
+alt HAPPY — valid token
+  API -> DB : load cart + items + current listings
+  DB --> API : cart
+  API --> SPA : 200 cart { items, subtotal }
+  SPA --> Visitor : items list + sticky summary
+  Visitor -> SPA : change quantity to 3
+  SPA -> API : PATCH /carts/{cartId}/items/{cartItemId} {quantity:3}
+  alt HAPPY — within stock
+    API -> DB : update quantity, recompute
+    API --> SPA : 200 cart (new total)
+    SPA --> Visitor : updated total
+  else ALTERNATE — exceeds stock
+    API --> SPA : 409 { error: insufficient_stock, available:2 }
+    SPA --> Visitor : "Only 2 left — quantity capped"
+  end
+else ALTERNATE — invalid / expired token
+  API --> SPA : 401 { error: invalid_cart_token }
+  SPA --> Visitor : start a fresh cart
+else ALTERNATE — cart not found
+  API --> SPA : 404 { error: cart_not_found }
+  SPA --> Visitor : empty cart state
+end
+@enduml

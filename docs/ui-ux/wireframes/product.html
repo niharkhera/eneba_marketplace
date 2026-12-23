@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wireframe — Product (gallery left / details right + listings table)</title>
+<style>
+  :root{--brand:#4618AC;--cta:#FAD318;--ctat:#1F0A4D;--bg:#1F0A4D;--bg2:#180839;--raised:#2C0E6C;
+    --overlay:#351183;--text:#fff;--muted:#B3AAC9;--line:rgba(255,255,255,.12);--success:#23C299;--sale:#D32252}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Metropolis",Arial,sans-serif;color:var(--text);
+    background:radial-gradient(1100px 500px at 50% -200px,#3a1a7a,var(--bg) 55%,var(--bg2))}
+  .xmas{background:repeating-linear-gradient(135deg,var(--sale) 0 18px,#b71c42 18px 36px);
+    text-align:center;font-weight:800;padding:7px;border-bottom:3px solid var(--cta);font-size:13px}
+  header.top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--brand)}
+  .logo{font-weight:900;letter-spacing:1px;font-size:20px}.logo::after{content:" 🎅"}
+  .search{flex:1;max-width:620px;background:#fff;color:#333;border-radius:8px;height:40px;display:flex;align-items:center;padding:0 14px}
+  .cart{background:var(--cta);color:var(--ctat);border-radius:8px;padding:9px 14px;font-weight:800}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 20px}
+  .crumbs{color:var(--muted);font-size:13px;margin:6px 0 16px}
+  .top2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+  .gallery .main{aspect-ratio:16/10;background:linear-gradient(135deg,#4a2bb0,#2c0e6c);border-radius:14px;position:relative}
+  .badge{position:absolute;top:10px;left:10px;background:var(--sale);font-weight:800;padding:4px 9px;border-radius:6px}
+  .thumbs{display:flex;gap:10px;margin-top:10px}
+  .thumb{width:72px;aspect-ratio:1;background:#3a1f8a;border:1px solid var(--line);border-radius:8px}
+  .thumb.on{border-color:var(--cta)}
+  h1{margin:0 0 8px;font-size:26px}
+  .chips{display:flex;gap:8px;margin-bottom:12px}
+  .chip{background:var(--overlay);border:1px solid var(--line);border-radius:999px;font-size:12px;padding:4px 10px;color:var(--muted)}
+  .buybox{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:6px}
+  .from{color:var(--muted);font-size:13px}
+  .price{color:var(--cta);font-weight:900;font-size:30px}
+  .strike{color:var(--muted);text-decoration:line-through;font-size:16px;margin-left:8px}
+  .add{width:100%;background:var(--cta);color:var(--ctat);border:0;border-radius:10px;padding:14px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
+  .add::before{content:"🎁 "}
+  .sub{color:var(--muted);font-size:13px;margin-top:8px}
+  .desc{margin-top:14px;color:#ded8ee;line-height:1.5;font-size:14px}
+  h2{margin:28px 0 12px;font-size:20px}
+  table{width:100%;border-collapse:collapse;background:var(--raised);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  th{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:1px}
+  .stock{color:var(--success);font-weight:700}
+  .tprice{color:var(--cta);font-weight:800}
+  .mini{background:var(--cta);color:var(--ctat);border:0;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer}
+  .best{color:var(--ctat);background:var(--cta);font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;margin-left:8px}
+  .wmark{color:var(--muted);font-size:12px;text-align:center;margin:22px 0}
+</style>
+</head>
+<body>
+<div class="xmas">❄ 🎄 Holiday Sale — instant delivery, keys under the tree ❄</div>
+<header class="top"><span class="logo">ENEBA</span><div class="search">🔎&nbsp; search for games…</div><span class="cart">🛒 Cart · 2</span></header>
+<div class="wrap">
+  <div class="crumbs">Home › Store › RPG › Cyber Quest</div>
+  <div class="top2">
+    <div class="gallery">
+      <div class="main"><span class="badge">🎄 -25%</span></div>
+      <div class="thumbs"><div class="thumb on"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div></div>
+    </div>
+    <div>
+      <h1>Cyber Quest</h1>
+      <div class="chips"><span class="chip">Steam</span><span class="chip">RPG</span><span class="chip">EU</span></div>
+      <div class="buybox">
+        <div class="from">from 7 sellers</div>
+        <div class="price">€19.99<span class="strike">€26.99</span></div>
+        <button class="add">Add best offer to cart</button>
+        <div class="sub">✓ Instant key delivery · lowest price from KeyVault (4.8★)</div>
+      </div>
+      <p class="desc">Placeholder description. A neon open-world RPG. Explain-your-code note: this text comes from <code>product.description</code>; gallery from <code>product_image</code>; the offers below from <code>listing</code> joined to <code>seller</code>/<code>region</code> with live key stock.</p>
+    </div>
+  </div>
+
+  <h2>Compare offers from sellers</h2>
+  <table>
+    <thead><tr><th>Seller</th><th>Rating</th><th>Region</th><th>Delivery</th><th>Stock</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>KeyVault <span class="best">BEST</span></td><td>4.8★ (1,203)</td><td>EU</td><td>Instant key</td><td class="stock">34 ✓</td><td class="tprice">€19.99</td><td><button class="mini">Add</button></td></tr>
+      <tr><td>GameHub</td><td>4.6★ (820)</td><td>Global</td><td>Instant key</td><td class="stock">12 ✓</td><td class="tprice">€21.50</td><td><button class="mini">Add</button></td></tr>
+      <tr><td>PixelKeys</td><td>4.9★ (2,540)</td><td>EU</td><td>Instant key</td><td class="stock">5 ✓</td><td class="tprice">€22.00</td><td><button class="mini">Add</button></td></tr>
+      <tr><td>NorthStar</td><td>4.4★ (311)</td><td>US</td><td>Instant key</td><td class="stock">60 ✓</td><td class="tprice">€23.10</td><td><button class="mini">Add</button></td></tr>
+    </tbody>
+  </table>
+  <p class="wmark">WIREFRAME · Product (gallery left / details right + listings table) · placeholder content · Eneba palette + holiday theme</p>
+</div>
+</body></html>

@@ -1,0 +1,42 @@
+@startuml journey-catalog
+title Journey — Catalog browse (happy + alternate paths)
+skinparam backgroundColor #1F0A4D
+skinparam defaultFontColor #FFFFFF
+skinparam ArrowColor #C5B1F1
+skinparam sequenceLifeLineBorderColor #5825CC
+skinparam participantBackgroundColor #351183
+skinparam participantBorderColor #5825CC
+skinparam noteBackgroundColor #2C0E6C
+skinparam noteBorderColor #FAD318
+skinparam sequenceGroupBorderColor #FAD318
+
+actor Visitor
+participant "React SPA" as SPA
+participant "Go API" as API
+database "Postgres" as DB
+
+Visitor -> SPA : open /catalog
+SPA -> API : GET /filters
+SPA -> API : GET /products?sort=newest&page=1
+
+alt HAPPY — products found
+  API -> DB : SELECT products JOIN listing (lowest price), filter, paginate
+  DB --> API : rows + total
+  API --> SPA : 200 { items, total }
+  SPA --> Visitor : product grid + filter rail
+  Visitor -> SPA : apply platform=steam, sort=price_asc
+  SPA -> API : GET /products?platform=steam&sort=price_asc
+  API --> SPA : 200 filtered page
+  SPA --> Visitor : updated grid
+else ALTERNATE — filter combo empty
+  DB --> API : 0 rows
+  API --> SPA : 200 { items:[], total:0 }
+  SPA --> Visitor : "No products match these filters" + clear filters
+else ALTERNATE — invalid filter value
+  API --> SPA : 400 { error: validation_error }
+  SPA --> Visitor : ignore bad filter / hint
+else ALTERNATE — server error
+  API --> SPA : 500 { error: internal }
+  SPA --> Visitor : retry toast
+end
+@enduml
