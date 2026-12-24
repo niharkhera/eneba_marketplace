@@ -21,6 +21,14 @@ export default function Product() {
   // How many of a given listing are already in the cart (drives the live "remaining").
   const inCart = (listingId: number) => cart?.items.find((i) => i.listingId === listingId)?.quantity ?? 0;
 
+  // Auto-dismiss the add-to-cart confirmation after a few seconds. A new add resets
+  // the timer, so rapid adds each still flash feedback. Errors stay until the next action.
+  useEffect(() => {
+    if (!msg || isError) return;
+    const t = window.setTimeout(() => setMsg(undefined), 3000);
+    return () => window.clearTimeout(t);
+  }, [msg, isError]);
+
   useEffect(() => {
     setLoading(true);
     setNotFound(false);

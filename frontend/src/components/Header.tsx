@@ -14,10 +14,19 @@ export default function Header() {
   const { itemCount } = useCart();
   const { theme, toggle } = useTheme();
 
-  // Load trending searches once for the dropdown.
-  useEffect(() => {
+  // Load the current trending searches. Called every time the dropdown opens so
+  // scores reflect searches made since the page loaded (they change live).
+  function loadTrending() {
     api.trending(6).then((r) => setTrending(r.items.map((i) => i.term))).catch(() => {});
-  }, []);
+  }
+  useEffect(loadTrending, []);
+
+  // Open the dropdown and refresh its contents. Used by both focus and click so it
+  // reopens even when the input already had focus (e.g. right after pressing Enter).
+  function openDropdown() {
+    loadTrending();
+    setOpen(true);
+  }
 
   function go(term: string) {
     const t = term.trim();
@@ -42,7 +51,8 @@ export default function Header() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              onFocus={() => setOpen(true)}
+              onFocus={openDropdown}
+              onClick={openDropdown}
               onBlur={() => {
                 blurTimer.current = window.setTimeout(() => setOpen(false), 150);
               }}
