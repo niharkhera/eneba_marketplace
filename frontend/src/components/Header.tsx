@@ -1,19 +1,33 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { api } from "../api/client";
 import { useCart } from "../cart/CartContext";
 import { useTheme } from "../theme/ThemeContext";
 
 export default function Header() {
   const [params] = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
+  const [trending, setTrending] = useState<string[]>([]);
+  const [open, setOpen] = useState(false);
+  const blurTimer = useRef<number>();
   const navigate = useNavigate();
   const { itemCount } = useCart();
   const { theme, toggle } = useTheme();
 
+  // Load trending searches once for the dropdown.
+  useEffect(() => {
+    api.trending(6).then((r) => setTrending(r.items.map((i) => i.term))).catch(() => {});
+  }, []);
+
+  function go(term: string) {
+    const t = term.trim();
+    setOpen(false);
+    navigate(t ? `/search?q=${encodeURIComponent(t)}` : "/");
+  }
+
   function submit(e: FormEvent) {
     e.preventDefault();
-    const t = q.trim();
-    navigate(t ? `/search?q=${encodeURIComponent(t)}` : "/");
+    go(q);
   }
 
   return (
@@ -22,15 +36,34 @@ export default function Header() {
         <Link to="/" className="logo">
           en<span>e</span>ba
         </Link>
-        <form className="search-box" onSubmit={submit}>
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search for games, gift cards…"
-            aria-label="Search"
-          />
-          <button type="submit">Search</button>
-        </form>
+
+        <div className="search-wrap">
+          <form className="search-box" onSubmit={submit}>
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onFocus={() => setOpen(true)}
+              onBlur={() => {
+                blurTimer.current = window.setTimeout(() => setOpen(false), 150);
+              }}
+              placeholder="Search for games, gift cards…"
+              aria-label="Search"
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          {open && trending.length > 0 && (
+            <div className="search-dropdown" onMouseDown={() => window.clearTimeout(blurTimer.current)}>
+              <div className="search-dropdown-head">🔥 Trending searches</div>
+              {trending.map((term) => (
+                <button key={term} type="button" className="search-dropdown-item" onClick={() => go(term)}>
+                  {term}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         <button
           type="button"
           className="theme-toggle"
@@ -40,6 +73,7 @@ export default function Header() {
         >
           {theme === "xmas" ? "🎄" : "❄"}
         </button>
+
         <Link to="/cart" className="cart-link">
           Cart
           {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}

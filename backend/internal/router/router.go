@@ -26,6 +26,7 @@ func New(pool *pgxpool.Pool) http.Handler {
 
 	srch := search.New(pool)
 	mux.HandleFunc("GET /api/v1/search", srch.Search)
+	mux.HandleFunc("GET /api/v1/search/trending", srch.Trending)
 
 	prod := product.New(pool)
 	mux.HandleFunc("GET /api/v1/products/{productTag}", prod.Get)

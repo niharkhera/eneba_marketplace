@@ -48,6 +48,8 @@ export const api = {
   getProducts: (params: CatalogParams) => request<Page>(`/products${buildQuery(params)}`),
   getFilters: () => request<Filters>(`/filters`),
   search: (params: CatalogParams) => request<Page>(`/search${buildQuery(params)}`),
+  trending: (limit = 6) =>
+    request<{ items: { term: string; score: number }[] }>(`/search/trending${buildQuery({ limit })}`),
   getProduct: (tag: string) => request<ProductDetail>(`/products/${encodeURIComponent(tag)}`),
   getListings: (tag: string, sort?: string) =>
     request<{ items: Listing[]; total: number }>(`/products/${encodeURIComponent(tag)}/listings${buildQuery({ sort })}`),

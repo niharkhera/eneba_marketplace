@@ -13,6 +13,47 @@ import (
 
 type Repo struct{ pool *pgxpool.Pool }
 
+// TrendingTerm is one row of the trending-searches list.
+type TrendingTerm struct {
+	Term  string  `json:"term"`
+	Score float64 `json:"score"`
+}
+
+// LogSearch records a normalized search term for trending ranking (best-effort).
+func (r *Repo) LogSearch(ctx context.Context, term string) {
+	term = strings.ToLower(strings.TrimSpace(term))
+	if term == "" {
+		return
+	}
+	_, _ = r.pool.Exec(ctx, `INSERT INTO search_log (term) VALUES ($1)`, term)
+}
+
+// Trending returns the top terms by a time-decayed score (half-life 7 days, ADR-0018):
+// score = Σ 0.5 ^ (age_days / 7). Recent searches count more; stale ones fade.
+func (r *Repo) Trending(ctx context.Context, limit int) ([]TrendingTerm, error) {
+	rows, err := r.pool.Query(ctx, `
+SELECT term,
+       SUM(power(0.5, EXTRACT(EPOCH FROM (now() - searched_at)) / (7 * 86400.0))) AS score
+FROM search_log
+WHERE searched_at > now() - interval '60 days'
+GROUP BY term
+ORDER BY score DESC
+LIMIT $1`, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []TrendingTerm{}
+	for rows.Next() {
+		var t TrendingTerm
+		if err := rows.Scan(&t.Term, &t.Score); err != nil {
+			return nil, err
+		}
+		out = append(out, t)
+	}
+	return out, rows.Err()
+}
+
 // Search does typo/partial-tolerant matching (pg_trgm similarity + ILIKE), with the
 // same optional filters as the catalog (ADR-0014). Returns items, a suggestion, total.
 func (r *Repo) Search(ctx context.Context, f catalog.Filter) ([]model.ProductSummary, string, int, error) {

@@ -21,6 +21,7 @@ export default function CatalogSearch() {
   const [data, setData] = useState<Page | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>();
+  const [jump, setJump] = useState(""); // editable "go to page" box
 
   useEffect(() => {
     api.getFilters().then(setFilters).catch(() => {});
@@ -63,6 +64,12 @@ export default function CatalogSearch() {
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const heading = isSearch ? `Results for “${q}”` : "All products";
 
+  function commitJump() {
+    const n = parseInt(jump, 10);
+    setJump("");
+    if (!isNaN(n)) setPage(Math.min(pages, Math.max(1, n)));
+  }
+
   return (
     <div className="catalog-layout">
       <FilterRail filters={filters} sel={sel} onChange={setSel} />
@@ -99,8 +106,22 @@ export default function CatalogSearch() {
             <button className="btn btn-ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
               Prev
             </button>
-            <span className="muted">
-              Page {page} / {pages}
+            <span className="muted" style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}>
+              Page
+              <input
+                className="page-jump"
+                type="number"
+                min={1}
+                max={pages}
+                aria-label="Go to page"
+                value={jump !== "" ? jump : String(page)}
+                onChange={(e) => setJump(e.target.value)}
+                onBlur={commitJump}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                }}
+              />
+              / {pages}
             </span>
             <button className="btn btn-ghost" disabled={page >= pages} onClick={() => setPage((p) => p + 1)}>
               Next

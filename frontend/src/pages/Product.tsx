@@ -15,7 +15,11 @@ export default function Product() {
   const [notFound, setNotFound] = useState(false);
   const [msg, setMsg] = useState<string>();
   const [isError, setIsError] = useState(false);
-  const { add } = useCart();
+  const [adding, setAdding] = useState(false);
+  const { cart, add } = useCart();
+
+  // How many of a given listing are already in the cart (drives the live "remaining").
+  const inCart = (listingId: number) => cart?.items.find((i) => i.listingId === listingId)?.quantity ?? 0;
 
   useEffect(() => {
     setLoading(true);
@@ -35,11 +39,14 @@ export default function Product() {
   }, [tag, sort]);
 
   async function buy(listingId: number) {
+    if (adding) return; // guard against double-click races
+    setAdding(true);
     setMsg(undefined);
+    const next = inCart(listingId) + 1;
     try {
       await add(listingId, 1);
       setIsError(false);
-      setMsg("Added to cart ✓");
+      setMsg(`Added ✓ — ${next} now in your cart`);
     } catch (e) {
       setIsError(true);
       if (e instanceof HttpError) {
@@ -47,6 +54,8 @@ export default function Product() {
       } else {
         setMsg("Something went wrong");
       }
+    } finally {
+      setAdding(false);
     }
   }
 
@@ -113,24 +122,31 @@ export default function Product() {
 
         {msg && <div className={`banner ${isError ? "error-banner" : ""}`}>{msg}</div>}
 
-        {listings.map((l) => (
-          <div className="listing-row" key={l.listingId}>
-            <div>
-              <strong>{l.seller.name}</strong>{" "}
-              <span className="muted">
-                ★ {l.seller.rating} ({l.seller.ratingCount})
-              </span>
-              <div className="muted">Region: {l.region}</div>
+        {listings.map((l) => {
+          const have = inCart(l.listingId);
+          const remaining = l.stock - have;
+          return (
+            <div className="listing-row" key={l.listingId}>
+              <div>
+                <strong>{l.seller.name}</strong>{" "}
+                <span className="muted">
+                  ★ {l.seller.rating} ({l.seller.ratingCount})
+                </span>
+                <div className="muted">Region: {l.region}</div>
+              </div>
+              <div className="muted">
+                {l.stock > 0 ? `${remaining} of ${l.stock} left` : "Out of stock"}
+                {have > 0 && <div style={{ color: "var(--success)" }}>{have} in cart</div>}
+              </div>
+              <div className="price" style={{ fontWeight: 800 }}>
+                {money(l.price, l.currency)}
+              </div>
+              <button className="btn btn-cta" disabled={remaining <= 0 || adding} onClick={() => buy(l.listingId)}>
+                {remaining <= 0 ? (l.stock > 0 ? "Max in cart" : "Sold out") : "Add to cart"}
+              </button>
             </div>
-            <div className="muted">{l.stock > 0 ? `${l.stock} in stock` : "Out of stock"}</div>
-            <div className="price" style={{ fontWeight: 800 }}>
-              {money(l.price, l.currency)}
-            </div>
-            <button className="btn btn-cta" disabled={l.stock <= 0} onClick={() => buy(l.listingId)}>
-              Add to cart
-            </button>
-          </div>
-        ))}
+          );
+        })}
         {listings.length === 0 && <div className="state">No offers available.</div>}
       </div>
     </div>

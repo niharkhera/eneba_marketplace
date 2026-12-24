@@ -2,6 +2,7 @@ package search
 
 import (
 	"net/http"
+	"strconv"
 	"strings"
 
 	"eneba/backend/internal/catalog"
@@ -25,6 +26,7 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusInternalServerError, "internal", "search failed")
 		return
 	}
+	h.repo.LogSearch(r.Context(), f.Q) // record for trending (best-effort)
 	resp := map[string]any{
 		"query": f.Q, "items": items, "page": f.Page, "pageSize": f.PageSize, "total": total,
 	}
@@ -32,4 +34,17 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		resp["suggestion"] = suggestion
 	}
 	httpx.WriteJSON(w, http.StatusOK, resp)
+}
+
+func (h *Handler) Trending(w http.ResponseWriter, r *http.Request) {
+	limit := 6
+	if v, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && v > 0 && v <= 20 {
+		limit = v
+	}
+	items, err := h.repo.Trending(r.Context(), limit)
+	if err != nil {
+		httpx.WriteError(w, http.StatusInternalServerError, "internal", "failed to load trending")
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"items": items})
 }
