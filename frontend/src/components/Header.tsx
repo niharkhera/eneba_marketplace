@@ -56,7 +56,7 @@ export default function Header() {
               onBlur={() => {
                 blurTimer.current = window.setTimeout(() => setOpen(false), 150);
               }}
-              placeholder="Search for games, gift cards…"
+              placeholder="Type “cyberpnk” → get Cyberpunk 2077 (fuzzy search)"
               aria-label="Search"
             />
             <button type="submit">Search</button>
