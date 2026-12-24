@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useCart } from "../cart/CartContext";
+import { useTheme } from "../theme/ThemeContext";
 
 export default function Header() {
   const [params] = useSearchParams();
   const [q, setQ] = useState(params.get("q") ?? "");
   const navigate = useNavigate();
   const { itemCount } = useCart();
+  const { theme, toggle } = useTheme();
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -29,6 +31,15 @@ export default function Header() {
           />
           <button type="submit">Search</button>
         </form>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggle}
+          title={theme === "xmas" ? "Holiday theme on — switch to standard" : "Switch to holiday theme"}
+          aria-label="Toggle holiday theme"
+        >
+          {theme === "xmas" ? "🎄" : "❄"}
+        </button>
         <Link to="/cart" className="cart-link">
           Cart
           {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
