@@ -7,7 +7,7 @@
       <rect x="40" y="80" width="330" height="150" rx="14" fill="#2C0E6C"/>
       <text x="64" y="128" font-size="34">🔎</text>
       <text x="112" y="122" font-size="21" font-weight="700" fill="#FAD318">Typo-tolerant search</text>
-      <text x="64" y="168" font-size="16" fill="#ffffff">Finds "cybr qwest" → Cyber Quest.</text>
+      <text x="64" y="168" font-size="16" fill="#ffffff">Finds "cyberpnk" → Cyberpunk 2077.</text>
       <text x="64" y="194" font-size="16" fill="#B3AAC9">pg_trgm + "did you mean".</text>
     </g>
     <g>
