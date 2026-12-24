@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1100" height="340" rx="20" fill="#1F0A4D"/>
+  <text x="40" y="52" font-size="24" font-weight="800" fill="#ffffff">How it fits together</text>
+
+  <!-- Browser / React -->
+  <rect x="40" y="90" width="300" height="180" rx="14" fill="#2C0E6C" stroke="#4618AC" stroke-width="2"/>
+  <text x="60" y="128" font-size="22" font-weight="700" fill="#FAD318">Browser</text>
+  <text x="60" y="162" font-size="19" fill="#ffffff">React + TypeScript (Vite)</text>
+  <text x="60" y="192" font-size="16" fill="#B3AAC9">Catalog · Search · Product · Cart</text>
+  <text x="60" y="236" font-size="16" fill="#23C299">▲ hosted on Vercel</text>
+
+  <!-- API / Go -->
+  <rect x="400" y="90" width="300" height="180" rx="14" fill="#2C0E6C" stroke="#4618AC" stroke-width="2"/>
+  <text x="420" y="128" font-size="22" font-weight="700" fill="#FAD318">REST API</text>
+  <text x="420" y="162" font-size="19" fill="#ffffff">Go — modular monolith</text>
+  <text x="420" y="192" font-size="16" fill="#B3AAC9">/api/v1 · CORS · JSON envelope</text>
+  <text x="420" y="236" font-size="16" fill="#23C299">▲ hosted on Render</text>
+
+  <!-- DB / Postgres -->
+  <rect x="760" y="90" width="300" height="180" rx="14" fill="#2C0E6C" stroke="#4618AC" stroke-width="2"/>
+  <text x="780" y="128" font-size="22" font-weight="700" fill="#FAD318">PostgreSQL</text>
+  <text x="780" y="162" font-size="19" fill="#ffffff">raw SQL via pgx</text>
+  <text x="780" y="192" font-size="16" fill="#B3AAC9">pg_trgm fuzzy search</text>
+  <text x="780" y="236" font-size="16" fill="#23C299">▲ hosted on Neon</text>
+
+  <!-- arrows -->
+  <g stroke="#FAD318" stroke-width="3" fill="#FAD318">
+    <line x1="340" y1="180" x2="398" y2="180"/>
+    <polygon points="398,174 410,180 398,186"/>
+    <line x1="700" y1="180" x2="758" y2="180"/>
+    <polygon points="758,174 770,180 758,186"/>
+  </g>
+  <text x="300" y="300" font-size="15" fill="#B3AAC9">HTTPS · fetch</text>
+  <text x="660" y="300" font-size="15" fill="#B3AAC9">SQL</text>
+</svg>

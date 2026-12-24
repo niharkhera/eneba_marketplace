@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1100" height="440" rx="20" fill="#1F0A4D"/>
+  <text x="40" y="52" font-size="24" font-weight="800" fill="#ffffff">What it does</text>
+  <g>
+    <!-- row 1 -->
+    <g>
+      <rect x="40" y="80" width="330" height="150" rx="14" fill="#2C0E6C"/>
+      <text x="64" y="128" font-size="34">🔎</text>
+      <text x="112" y="122" font-size="21" font-weight="700" fill="#FAD318">Typo-tolerant search</text>
+      <text x="64" y="168" font-size="16" fill="#ffffff">Finds "cybr qwest" → Cyber Quest.</text>
+      <text x="64" y="194" font-size="16" fill="#B3AAC9">pg_trgm + "did you mean".</text>
+    </g>
+    <g>
+      <rect x="385" y="80" width="330" height="150" rx="14" fill="#2C0E6C"/>
+      <text x="409" y="128" font-size="34">🏷️</text>
+      <text x="457" y="122" font-size="21" font-weight="700" fill="#FAD318">Compare sellers</text>
+      <text x="409" y="168" font-size="16" fill="#ffffff">Many offers per game,</text>
+      <text x="409" y="194" font-size="16" fill="#B3AAC9">with rating, region, price, stock.</text>
+    </g>
+    <g>
+      <rect x="730" y="80" width="330" height="150" rx="14" fill="#2C0E6C"/>
+      <text x="754" y="128" font-size="34">🛒</text>
+      <text x="802" y="122" font-size="21" font-weight="700" fill="#FAD318">Smart cart</text>
+      <text x="754" y="168" font-size="16" fill="#ffffff">Live totals, stock limits,</text>
+      <text x="754" y="194" font-size="16" fill="#B3AAC9">editable quantities.</text>
+    </g>
+    <!-- row 2 -->
+    <g>
+      <rect x="40" y="250" width="330" height="150" rx="14" fill="#2C0E6C"/>
+      <text x="64" y="298" font-size="34">🔥</text>
+      <text x="112" y="292" font-size="21" font-weight="700" fill="#FAD318">Trending searches</text>
+      <text x="64" y="338" font-size="16" fill="#ffffff">Time-decayed popularity,</text>
+      <text x="64" y="364" font-size="16" fill="#B3AAC9">surfaced in the search bar.</text>
+    </g>
+    <g>
+      <rect x="385" y="250" width="330" height="150" rx="14" fill="#2C0E6C"/>
+      <text x="409" y="298" font-size="34">🎛️</text>
+      <text x="457" y="292" font-size="21" font-weight="700" fill="#FAD318">Filters &amp; sort</text>
+      <text x="409" y="338" font-size="16" fill="#ffffff">Platform, genre, region, price,</text>
+      <text x="409" y="364" font-size="16" fill="#B3AAC9">paginated across the catalog.</text>
+    </g>
+    <g>
+      <rect x="730" y="250" width="330" height="150" rx="14" fill="#2C0E6C"/>
+      <text x="754" y="298" font-size="34">🎄</text>
+      <text x="802" y="292" font-size="21" font-weight="700" fill="#FAD318">Holiday theme</text>
+      <text x="754" y="338" font-size="16" fill="#ffffff">One-tap festive skin</text>
+      <text x="754" y="364" font-size="16" fill="#B3AAC9">over the real Eneba palette.</text>
+    </g>
+  </g>
+</svg>
