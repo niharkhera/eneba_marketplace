@@ -85,7 +85,8 @@ export default function Product() {
         </div>
 
         <div>
-          <span className="pill">{p.platform}</span> <span className="pill">{p.category}</span>
+          <span className="pill">{p.platform}</span>
+          {p.category && <> <span className="pill">{p.category}</span></>}
           <h1 style={{ marginTop: "1.2rem" }}>{p.title}</h1>
           <p className="muted">{p.description}</p>
           <div className="from muted">from</div>

@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS product (
     title       text NOT NULL,
     description text NOT NULL DEFAULT '',
     platform_id smallint NOT NULL REFERENCES platform(id),
-    category_id smallint NOT NULL REFERENCES category(id),
+    category_id smallint REFERENCES category(id), -- nullable: some items (e.g. gift cards) have no category
     attributes  json NOT NULL DEFAULT '{}',
     created_at  timestamptz NOT NULL DEFAULT now()
 );

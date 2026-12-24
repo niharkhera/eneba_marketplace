@@ -44,14 +44,14 @@ type Listing struct {
 // GetByTag returns the product detail, or (nil, nil) if not found.
 func (r *Repo) GetByTag(ctx context.Context, tag string) (*Detail, error) {
 	const sql = `
-SELECT p.id, p.tag, p.title, p.description, pl.name, c.tag,
+SELECT p.id, p.tag, p.title, p.description, pl.name, COALESCE(c.tag,''),
   COALESCE((SELECT array_agg(url ORDER BY position) FROM product_image WHERE product_id = p.id), '{}') AS images,
   p.attributes,
   COALESCE((SELECT MIN(price)::text FROM listing WHERE product_id = p.id), '0'),
   (SELECT COUNT(*) FROM listing WHERE product_id = p.id)
 FROM product p
 JOIN platform pl ON pl.id = p.platform_id
-JOIN category c  ON c.id = p.category_id
+LEFT JOIN category c ON c.id = p.category_id
 WHERE p.tag = $1`
 	var d Detail
 	var attrs []byte

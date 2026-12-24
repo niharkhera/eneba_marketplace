@@ -120,7 +120,8 @@ a { color: inherit; text-decoration: none; }
 .summary .total { font-size: 2.2rem; font-weight: 800; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.6rem; }
 .qty { display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-sm); overflow: hidden; }
 .qty button { background: var(--surface-2); color: #fff; border: none; width: 3.4rem; height: 3.4rem; cursor: pointer; font-size: 1.8rem; }
-.qty span { min-width: 3.6rem; text-align: center; }
+.qty input { width: 4.4rem; height: 3.4rem; text-align: center; border: none; background: var(--bg); color: #fff; font-size: 1.5rem; -moz-appearance: textfield; }
+.qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 /* States */
 .state { text-align: center; padding: 6rem 2rem; color: var(--muted); }

@@ -8,7 +8,8 @@ export default function ProductCard({ p }: { p: ProductSummary }) {
       <img src={p.cover} alt={p.title} loading="lazy" />
       <div className="card-body">
         <div className="platform">
-          {p.platform} · {p.category}
+          {p.platform}
+          {p.category ? ` · ${p.category}` : ""}
         </div>
         <div className="title">{p.title}</div>
         <div className="price-row">

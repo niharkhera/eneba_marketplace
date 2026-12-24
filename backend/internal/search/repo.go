@@ -61,7 +61,7 @@ func (r *Repo) Search(ctx context.Context, f catalog.Filter) ([]model.ProductSum
 	args = append(args, f.Offset())
 	offsetPh := len(args)
 
-	sql := `SELECT p.id, p.tag, p.title, COALESCE(img.url,''), pl.name, c.tag, MIN(l.price)::text, COUNT(DISTINCT l.id), similarity(p.title, $1) ` +
+	sql := `SELECT p.id, p.tag, p.title, COALESCE(img.url,''), pl.name, COALESCE(c.tag,''), MIN(l.price)::text, COUNT(DISTINCT l.id), similarity(p.title, $1) ` +
 		base +
 		` ORDER BY similarity(p.title, $1) DESC, p.created_at DESC, p.id DESC ` +
 		fmt.Sprintf(" LIMIT $%d OFFSET $%d", limitPh, offsetPh)

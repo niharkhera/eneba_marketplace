@@ -30,7 +30,7 @@ func (f Filter) Offset() int { return (f.Page - 1) * f.PageSize }
 const FromJoins = `
 FROM product p
 JOIN platform pl ON pl.id = p.platform_id
-JOIN category c  ON c.id = p.category_id
+LEFT JOIN category c ON c.id = p.category_id
 JOIN listing  l  ON l.product_id = p.id
 JOIN region   r  ON r.id = l.region_id
 LEFT JOIN LATERAL (
@@ -120,7 +120,7 @@ func (r *Repo) ListProducts(ctx context.Context, f Filter) ([]model.ProductSumma
 	args = append(args, f.Offset())
 	offsetPh := len(args)
 
-	sql := `SELECT p.id, p.tag, p.title, COALESCE(img.url,''), pl.name, c.tag, MIN(l.price)::text, COUNT(DISTINCT l.id) ` +
+	sql := `SELECT p.id, p.tag, p.title, COALESCE(img.url,''), pl.name, COALESCE(c.tag,''), MIN(l.price)::text, COUNT(DISTINCT l.id) ` +
 		base + OrderClause(f.Sort) + fmt.Sprintf(" LIMIT $%d OFFSET $%d", limitPh, offsetPh)
 
 	rows, err := r.pool.Query(ctx, sql, args...)

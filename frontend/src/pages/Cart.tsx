@@ -8,6 +8,8 @@ export default function Cart() {
   const { cart, update, remove, refresh } = useCart();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string>();
+  // Per-row draft text so the quantity box can be typed into freely before committing.
+  const [draft, setDraft] = useState<Record<number, string>>({});
 
   useEffect(() => {
     refresh().catch(() => {});
@@ -25,6 +27,20 @@ export default function Cart() {
     } finally {
       setBusy(false);
     }
+  }
+
+  // Commit a typed quantity: blank/invalid resets to the current value; <=0 removes the line.
+  function commitDraft(itemId: number, current: number) {
+    const raw = draft[itemId];
+    setDraft((d) => {
+      const next = { ...d };
+      delete next[itemId];
+      return next;
+    });
+    if (raw === undefined) return;
+    const n = parseInt(raw, 10);
+    if (isNaN(n) || n === current) return;
+    change(itemId, n);
   }
 
   if (!cart || cart.items.length === 0) {
@@ -58,7 +74,19 @@ export default function Cart() {
                 <button disabled={busy} onClick={() => change(it.cartItemId, it.quantity - 1)}>
                   −
                 </button>
-                <span>{it.quantity}</span>
+                <input
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  aria-label={`Quantity for ${it.productTitle}`}
+                  value={draft[it.cartItemId] ?? String(it.quantity)}
+                  disabled={busy}
+                  onChange={(e) => setDraft((d) => ({ ...d, [it.cartItemId]: e.target.value }))}
+                  onBlur={() => commitDraft(it.cartItemId, it.quantity)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                  }}
+                />
                 <button disabled={busy} onClick={() => change(it.cartItemId, it.quantity + 1)}>
                   +
                 </button>
