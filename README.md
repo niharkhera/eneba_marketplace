@@ -5,7 +5,10 @@
 
 Browse thousands of game keys and gift cards, compare offers from multiple sellers, and check out — a focused clone of **eneba.com**, built end-to-end.
 
-**[🌐 Live demo](#)** · **[💻 Source](#)** · **[📓 Build log](ai-log/conversation-log.md)**
+**[🌐 Live demo](https://eneba-marketplace-liard.vercel.app)** · **[💻 Source](https://github.com/niharkhera/eneba_marketplace)** · **[📓 Build log](ai-log/conversation-log.md)**
+
+> **Live:** frontend on [Vercel](https://eneba-marketplace-liard.vercel.app) · API on [Render](https://eneba-api-aihy.onrender.com/api/v1/health) · database on Neon.
+> _The API runs on Render's free tier, which sleeps after ~15 min idle — the first request may take 30–50s to wake._
 
 ---
 
