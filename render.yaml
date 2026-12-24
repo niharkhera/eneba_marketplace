@@ -1,0 +1,20 @@
+# Render Blueprint — Go REST API (free tier web service).
+# Docs: https://render.com/docs/blueprint-spec
+# DATABASE_URL and ALLOWED_ORIGIN are set in the Render dashboard (not here),
+# because they are secrets / depend on the Neon + Vercel URLs.
+services:
+  - type: web
+    name: eneba-api
+    runtime: go
+    plan: free
+    rootDir: backend
+    buildCommand: go build -o bin/api ./cmd/api
+    startCommand: ./bin/api
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # set in dashboard: Neon pooled connection string
+      - key: ALLOWED_ORIGIN
+        sync: false   # set in dashboard: the Vercel frontend URL
+      # PORT is injected automatically by Render; config.Load() reads it.
