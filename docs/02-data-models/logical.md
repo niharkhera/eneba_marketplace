@@ -1,6 +1,6 @@
 # Phase 2 — Logical Data Model
 
-**Status:** DRAFT — awaiting approval (Gate 2) · **Reflects:** ADR-0013 (final)
+**Status:** APPROVED · **Reflects:** ADR-0013, ADR-0017 (nullable category), ADR-0018 (search_log)
 
 Attributes, keys, normalization. Concrete Postgres types in [physical.md](physical.md).
 
@@ -15,14 +15,15 @@ Source: [`diagrams/erd.puml`](diagrams/erd.puml)
 |--------|-----------|------------|-------|
 | platform | id (smallint) | name | lookup |
 | region | id (int) | code (UK), name | lookup; referenced by `listing` |
-| category | id (smallint) | name, tag | lookup; `tag` uniqueness in code |
+| category | id (smallint) | tag (UK), name | lookup (genre); `tag` UNIQUE in DB |
 | seller | id (int) | name, handle (UK), rating, rating_count, is_active | — |
-| product | id (int) | tag (UK), title, description, platform_id (FK), category_id (FK), attributes (json), created_at | no `cover_image`/`popularity` by design |
+| product | id (int) | tag (UK), title, description, platform_id (FK), category_id (FK, **nullable**), attributes (json), created_at | `category_id` nullable (ADR-0017): gift cards/bundles have no genre |
 | product_image | id (int) | product_id (FK), url, position | `position=0` = cover |
 | listing | id (bigint) | product_id (FK), seller_id (FK), region_id (FK), price numeric(12,2), currency, created_at | a seller's offer of a product in a region |
 | activation_key | id (bigint) | listing_id (FK), code (UK), status | rows = stock; `code` UNIQUE in DB; status in {available,sold} (code) |
 | cart | id (int) | token (UK), created_at, expires_at | anonymous identity |
 | cart_item | id (int) | cart_id (FK), listing_id (FK), quantity, unit_price numeric(12,2) | grouping by (cart_id,listing_id) in code |
+| search_log | id (bigint) | term, searched_at | one row per search; feeds trending (ADR-0018); no FK |
 
 **FK types match their referenced PK:** `platform_id`/`category_id` smallint, `region_id`/`seller_id`/`product_id`(in listing) int, `listing_id` bigint, `cart_id` int.
 

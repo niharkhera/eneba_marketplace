@@ -1,7 +1,8 @@
 # Phase 1/2 — REST API Contract (v2, final schema)
 
-**Status:** DRAFT — awaiting approval (Gate 2) · **Scope:** Catalog · Search · Product · Cart
-**Base URL:** `/api/v1` · **Format:** JSON · **Reflects:** ADR-0013 + journey error codes
+**Status:** APPROVED (live) · **Scope:** Catalog · Search · Product · Cart
+**Base URL:** `/api/v1` · **Format:** JSON · **Reflects:** ADR-0013 + journey error codes,
+ADR-0017 (`category` may be `null`/`""`), ADR-0018 (trending searches)
 
 > Naming matches the data model. The entity is **`listing`** (a seller's offer); the API
 > resource is `listings` and the UI labels them "offers / sellers". Products are addressed
@@ -52,14 +53,16 @@
 ```json
 {
   "items": [
-    { "id": 123, "tag": "cyber-quest", "title": "Cyber Quest",
-      "cover": "https://.../cq.jpg", "platform": "steam", "category": "rpg",
-      "lowestPrice": "19.99", "currency": "EUR", "listingsCount": 7 }
+    { "id": 1, "tag": "cyberpunk-2077", "title": "Cyberpunk 2077",
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg",
+      "platform": "Steam", "category": "rpg",
+      "lowestPrice": "20.99", "currency": "EUR", "listingsCount": 3 }
   ],
-  "page": 1, "pageSize": 24, "total": 142
+  "page": 1, "pageSize": 24, "total": 249
 }
 ```
-`cover` = image at `position=0`.
+`cover` = image at `position=0`. `category` is `""` when the product has no genre
+(gift cards / bundles — `category_id` is nullable, ADR-0017).
 
 ### `GET /filters`
 Filter options for the Catalog/Search filter rail.
@@ -77,15 +80,23 @@ Also accepts the **same optional filters/sort as `/products`** (`platform`, `reg
 `priceMin`, `priceMax`, `sort`), so Catalog and Search share one grid+filter UI (ADR-0014).
 ```json
 {
-  "query": "cybr qwest",
-  "suggestion": "cyber quest",
+  "query": "cyberpnk",
+  "suggestion": "Cyberpunk 2077",
   "items": [
-    { "id": 123, "tag": "cyber-quest", "title": "Cyber Quest",
-      "cover": "https://.../cq.jpg", "lowestPrice": "19.99", "currency": "EUR",
-      "matchScore": 0.52 }
+    { "id": 1, "tag": "cyberpunk-2077", "title": "Cyberpunk 2077",
+      "cover": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg",
+      "lowestPrice": "20.99", "currency": "EUR", "matchScore": 0.52 }
   ],
-  "page": 1, "pageSize": 24, "total": 3
+  "page": 1, "pageSize": 24, "total": 1
 }
+```
+Every successful search is logged to `search_log` (best-effort) to feed trending (ADR-0018).
+
+### `GET /search/trending?limit=6`
+Most popular recent search terms, ranked by a time-decayed score (half-life 7 days):
+`score = Σ 0.5 ^ (age_days / 7)`. `limit` defaults to 6 (max 20). Powers the search-bar dropdown.
+```json
+{ "items": [ { "term": "elden ring", "score": 6.10 }, { "term": "hades", "score": 4.09 } ] }
 ```
 
 ## 3. Product + Listings  *(standout)*
@@ -93,11 +104,11 @@ Also accepts the **same optional filters/sort as `/products`** (`platform`, `reg
 ### `GET /products/{productTag}`
 ```json
 {
-  "id": 123, "tag": "cyber-quest", "title": "Cyber Quest", "description": "…",
-  "platform": "steam", "category": "rpg",
-  "images": ["https://.../1.jpg","https://.../2.jpg"],
-  "attributes": { "genre": "RPG", "releaseYear": 2026 },
-  "lowestPrice": "19.99", "currency": "EUR", "listingsCount": 7
+  "id": 1, "tag": "cyberpunk-2077", "title": "Cyberpunk 2077", "description": "…",
+  "platform": "Steam", "category": "rpg",
+  "images": ["https://.../library_600x900.jpg","https://.../library_hero.jpg"],
+  "attributes": { "genre": "RPG", "appid": 1091500 },
+  "lowestPrice": "20.99", "currency": "EUR", "listingsCount": 3
 }
 ```
 `404 product_not_found` if missing.
@@ -135,9 +146,9 @@ Optional body to create **and** add in one call: `{ "listingId": 90017, "quantit
 {
   "cartId": 55,
   "items": [
-    { "cartItemId": 7, "listingId": 90017, "productTitle": "Cyber Quest",
-      "seller": "KeyVault", "unitPrice": "19.99", "quantity": 2,
-      "lineTotal": "39.98", "currency": "EUR" }
+    { "cartItemId": 7, "listingId": 90017, "productTitle": "Cyberpunk 2077",
+      "seller": "KeyVault", "unitPrice": "20.99", "quantity": 2,
+      "lineTotal": "41.98", "currency": "EUR" }
   ],
   "subtotal": "39.98", "currency": "EUR", "itemCount": 2
 }
@@ -164,6 +175,7 @@ Removes the line. Returns updated cart.
 | GET | `/products` | Catalog |
 | GET | `/filters` | Catalog |
 | GET | `/search` | Search |
+| GET | `/search/trending` | Search (dropdown) |
 | GET | `/products/{productTag}` | Product |
 | GET | `/products/{productTag}/listings` | Product |
 | POST | `/carts` | Cart |

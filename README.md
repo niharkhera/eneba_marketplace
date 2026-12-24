@@ -1,34 +1,26 @@
-# Eneba Intern Assignment 2027 — Marketplace
 
-A digital-key marketplace web app in Eneba's style.
+<img src="assets/hero.svg" alt="Eneba marketplace" width="100%" />
 
-- **Frontend:** React + TypeScript (Vite) → Vercel
-- **Backend:** Go, REST, modular monolith → Render
-- **Database:** PostgreSQL (+ `pg_trgm` for fuzzy search)
+# Eneba — Digital Game-Key Marketplace
 
-## Repository layout
+Browse thousands of game keys and gift cards, compare offers from multiple sellers, and check out — a focused clone of **eneba.com**, built end-to-end.
 
-```
-.
-├── CLAUDE.md                 # how we work on this project (read first)
-├── docs/
-│   ├── 00-requirements/      # Phase 0: scope & requirements
-│   ├── 01-architecture/      # Phase 1: HLD, API contracts, diagrams
-│   ├── 02-data-models/       # Phase 2: conceptual / logical / physical
-│   ├── decisions/            # append-only architecture decision log (ADRs)
-│   └── ui-ux/                # Eneba design system / palette
-├── ai-log/                   # full agent chat history (graded deliverable)
-├── frontend/                 # React app (added in Phase 3)
-└── backend/                  # Go API (added in Phase 3)
-```
+**[🌐 Live demo](#)** · **[💻 Source](#)** · **[📓 Build log](ai-log/conversation-log.md)**
 
-## Status
+---
 
-Phase 0 (requirements) — in review. No application code yet; see `CLAUDE.md` for the
-phase gates.
+<img src="assets/features.svg" alt="Features" width="100%" />
 
-## Deliverables (per assignment)
+## ✨ Highlights
 
-- [ ] GitHub repo link
-- [ ] Public deployed URL (Vercel + Render)
-- [ ] Full agent chat history (`ai-log/conversation-log.md`)
+- 🔎 **Typo-tolerant search** — type `cyberpnk`, get *Cyberpunk 2077*, with a "did you mean".
+- 🏷️ **Compare sellers** — every game lists multiple offers with rating, region, price and live stock.
+- 🛒 **Smart cart** — live totals, editable quantities, stock limits enforced.
+- 🔥 **Trending searches** — a popularity-ranked dropdown, right in the search bar.
+- 🎄 **Holiday theme** — a one-tap festive skin over the real Eneba palette.
+
+## 🧱 Built with
+
+**React + TypeScript** (Vercel) · **Go REST API** (Render) · **PostgreSQL + pg_trgm** (Neon)
+
+> Real catalog data with real cover art. For how it's built and how to run it, see **[README_DETAILED.md](README_DETAILED.md)**.

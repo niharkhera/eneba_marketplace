@@ -1,6 +1,12 @@
 # Phase 0 — Requirements & Scope
 
-**Status:** DRAFT — awaiting approval (Gate 0) · **Updated:** 2026-12-22
+**Status:** APPROVED · **Updated:** 2026-12-24
+
+> **MVP delivered so far:** Store/catalog (filters, sort, pagination, 249 real-game
+> products), typo-tolerant Search with **trending-search dropdown** (ADR-0018),
+> Product page with multi-seller offers and **live stock / add-to-cart**, and a Cart
+> with editable quantities. Checkout, Auth and the Homepage-blocks architecture are
+> the next phases (deploy first, then extend). A holiday theme toggle is a bonus.
 
 ## 1. Objective
 
@@ -49,8 +55,8 @@ Checkout + simulated payment → Auth + order history → Homepage-blocks archit
 |----|------|-------------|
 | FR-1 | Store | List products (image, title, platform, region, lowest price); filter by platform/region/price; sort by price/name/popularity; paginate; name search |
 | FR-2 | Homepage | Render from a backend-supplied list of blocks (type + payload); block types `banner`, `best_sellers`, `deals` (extensible); each type has its own module/endpoint/data source; nothing hardcoded in frontend |
-| FR-3 | Search | App-wide search box; results page; typo-tolerant + partial match (trigram/full-text); ranked; empty-state handled |
-| FR-4 | Product page | Product details (title, description, images, platform, region); list seller offers with price + seller, sorted by price; add chosen offer to cart |
+| FR-3 | Search | App-wide search box; results page; typo-tolerant + partial match (trigram); ranked; empty-state handled; **trending-search dropdown** ranked by a time-decayed popularity score (ADR-0018) |
+| FR-4 | Product page | Product details (title, description, image gallery, platform, genre); list seller offers with price, seller, rating, region; **live stock** ("N of M left", "in cart"); add chosen offer to cart |
 | FR-5 | Checkout | Cart add/remove + totals; checkout requires sign-in; simulated/test payment; on success deliver key(s) + record order |
 | FR-6 | Auth | Register + sign in (email + hashed password); token/session auth; protect checkout + order history; order history lists orders and their keys |
 | FR-7 | Styling | Dark Eneba theme: palette, typography, spacing, consistent components, responsive |

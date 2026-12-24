@@ -1,6 +1,6 @@
 # Phase 2 — Conceptual Data Model
 
-**Status:** DRAFT — awaiting approval (Gate 2) · **Reflects:** ADR-0013 (final)
+**Status:** APPROVED · **Reflects:** ADR-0013, ADR-0017 (nullable category), ADR-0018 (search_log)
 
 Business entities and how they relate — no types/keys (see [logical.md](logical.md) /
 [physical.md](physical.md)). Entity names match the backend tables.
@@ -11,7 +11,7 @@ Business entities and how they relate — no types/keys (see [logical.md](logica
 |--------|---------|
 | Platform | Where a game runs / where the key redeems (Steam, Xbox, PSN …) |
 | Region | Where a key is valid (EU, US, Global …) |
-| Category | Grouping for browsing/filtering (RPG, Shooter …) |
+| Category | Genre grouping for browsing/filtering (RPG, Shooter …); optional — gift cards/bundles have none |
 | Seller | A merchant publishing listings on the marketplace |
 | Product | A game / gift card title shown in the catalog |
 | Product image | One picture in a product's gallery (`position 0` = cover) |
@@ -19,13 +19,14 @@ Business entities and how they relate — no types/keys (see [logical.md](logica
 | Activation key | One redeemable code belonging to a listing (its stock) |
 | Cart | An anonymous shopping cart (identified by a token) |
 | Cart item | A line in a cart: a listing + quantity |
+| Search log | A record of one search term + when; feeds the "trending searches" list |
 
 ## Relationships
 
 | Relationship | Cardinality | Reading |
 |--------------|-------------|---------|
 | Platform → Product | 1 : many | a product runs on one platform |
-| Category → Product | 1 : many | a product belongs to one category |
+| Category → Product | 1 : many (optional) | a product belongs to at most one category |
 | Product → Product image | 1 : many | a product has many gallery images |
 | Product → Listing | 1 : many | a product is sold via many seller listings |
 | Seller → Listing | 1 : many | a seller publishes many listings |

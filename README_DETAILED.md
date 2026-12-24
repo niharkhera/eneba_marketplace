@@ -87,7 +87,7 @@ with codes `validation_error` (400), `invalid_cart_token` (401), `product_not_fo
   `activation_key.status` are enforced in Go and covered by tests.
 - **Category is nullable** (ADR-0017): gift cards / bundles can have no genre.
 - **Trending = time-decayed searches** (ADR-0018): `score = Σ 0.5^(age_days / 7)`.
-- Full log: [`docs/decisions/DECISIONS.md`](../decisions/DECISIONS.md).
+- Full log: [`docs/decisions/DECISIONS.md`](docs/decisions/DECISIONS.md).
 
 ## Deploy (free tier)
 

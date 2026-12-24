@@ -1,8 +1,13 @@
 # Phase 2 — Physical Data Model (PostgreSQL)
 
-**Status:** DRAFT — awaiting approval (Gate 2) · **Host:** Neon (free) · **Search:** `pg_trgm`
-**Reflects:** ADR-0013 (final schema). Integrity marked *(code)* is enforced in the Go
-application by design, not by a DB constraint.
+**Status:** APPROVED · **Host:** Neon (free) · **Search:** `pg_trgm`
+**Reflects:** ADR-0013 (base schema), ADR-0015 (unique key codes), ADR-0017
+(`category_id` nullable), ADR-0018 (`search_log` + trending). Integrity marked
+*(code)* is enforced in the Go application by design, not by a DB constraint.
+
+> Mirrors the live migrations: `0001_init.sql` (schema), `0002_seed.sql` (real-game
+> seed, 249 products), `0003_search_log.sql` (trending). `category` columns are
+> ordered `(id, tag, name)`, matching the migration.
 
 ## Extension
 
@@ -26,8 +31,8 @@ CREATE TABLE region (
 
 CREATE TABLE category (
   id   smallint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  name varchar(256) NOT NULL,
-  tag  varchar(64)  NOT NULL          -- uniqueness enforced in code (ADR-0013)
+  tag  text NOT NULL UNIQUE,          -- genre slug, e.g. 'rpg'
+  name text NOT NULL                  -- display name, e.g. 'RPG'
 );
 
 CREATE TABLE seller (
@@ -45,7 +50,7 @@ CREATE TABLE product (
   title       varchar(256) NOT NULL,
   description text         NOT NULL DEFAULT '',
   platform_id smallint     NOT NULL REFERENCES platform(id),
-  category_id smallint     NOT NULL REFERENCES category(id),
+  category_id smallint     REFERENCES category(id),   -- nullable (ADR-0017): gift cards/bundles may have no genre
   attributes  json         NOT NULL DEFAULT '{}',
   created_at  timestamptz  NOT NULL DEFAULT now()
 );
@@ -89,6 +94,13 @@ CREATE TABLE cart_item (
   unit_price numeric(12,2) NOT NULL
   -- grouping on (cart_id, listing_id) enforced in code (ADR-0013)
 );
+
+-- Trending searches (ADR-0018): one row per search, term stored normalized (lower, trimmed).
+CREATE TABLE search_log (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  term        text NOT NULL,
+  searched_at timestamptz NOT NULL DEFAULT now()
+);
 ```
 
 ## Indexes
@@ -104,6 +116,8 @@ CREATE INDEX idx_listing_price       ON listing(price);
 CREATE INDEX idx_key_listing_status  ON activation_key(listing_id, status);
 CREATE INDEX idx_cartitem_cart       ON cart_item(cart_id);
 CREATE INDEX idx_image_product_pos   ON product_image(product_id, position); -- cover/gallery
+CREATE INDEX idx_search_log_recent   ON search_log(searched_at);             -- trending window
+CREATE INDEX idx_search_log_term     ON search_log(term);
 -- (activation_key.code UNIQUE already creates a unique index)
 ```
 
@@ -127,6 +141,16 @@ ORDER BY p.created_at DESC, p.id DESC;   -- stable pagination (ADR-0015)
 -- Listing stock
 SELECT COUNT(*) FROM activation_key
 WHERE listing_id = :listing_id AND status = 'available';
+
+-- Trending searches (ADR-0018): time-decayed score, half-life 7 days.
+-- score = Σ 0.5 ^ (age_days / 7)  — a search today weighs 1.0, 7 days ago 0.5, 14 days ago 0.25.
+SELECT term,
+       SUM(power(0.5, EXTRACT(EPOCH FROM (now() - searched_at)) / (7 * 86400.0))) AS score
+FROM search_log
+WHERE searched_at > now() - interval '60 days'
+GROUP BY term
+ORDER BY score DESC
+LIMIT :limit;
 ```
 
 ## Integrity enforced in Go code (ADR-0013)
@@ -144,3 +168,16 @@ Each rule is covered by unit/integration tests in Phase 5.
 - All timestamps `timestamptz` (store UTC).
 - `cover_image` derived from `product_image` where `position = 0` (ADR-0013).
 - MVP seeds all listings in **EUR**, so a cart never mixes currencies.
+
+## Seed data (`0002_seed.sql`, ADR-0017/0018)
+- **249 products**: 241 real games + 8 extras (gift cards + bundles).
+- Taxonomy: **9 platforms** (Steam, Xbox, PlayStation, Nintendo, GOG, Epic Games,
+  Ubisoft Connect, EA App, Battle.net), **5 regions** (GLOBAL, EU, NA, US, UK — ROW removed),
+  **16 categories** (15 genres + `giftcard`).
+- Cover art: real **Steam CDN** images for games (`library_600x900.jpg` cover,
+  `library_hero.jpg` + `capsule_616x353.jpg` gallery, appid in `attributes`);
+  placeholder for gift cards/bundles.
+- Edge cases baked in for testing: 2 null-category bundles, sold-out products
+  (`id % 17 = 0`), one very long title, prices from €0.99 to €199.99.
+- `search_log` is pre-seeded with starter terms so the trending dropdown is populated
+  before real traffic.

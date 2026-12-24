@@ -29,8 +29,8 @@ entity "region" as region {
 entity "category" as category {
   * id : smallint <<PK>>
   --
-  name : varchar(256)
-  tag : varchar(64)
+  tag : text <<UK>>
+  name : text
 }
 entity "seller" as seller {
   * id : int <<PK>>
@@ -48,7 +48,7 @@ entity "product" as product {
   title : varchar(256)
   description : text
   * platform_id : smallint <<FK>>
-  * category_id : smallint <<FK>>
+  category_id : smallint <<FK>> (nullable)
   attributes : json
   created_at : timestamptz
 }
@@ -91,9 +91,15 @@ entity "cart_item" as cart_item {
   quantity : int
   unit_price : numeric(12,2)
 }
+entity "search_log" as search_log {
+  * id : bigint <<PK>>
+  --
+  term : text
+  searched_at : timestamptz
+}
 
 platform ||--o{ product
-category ||--o{ product
+category ||--o| product : "0..1 (nullable)"
 product ||--o{ product_image
 product ||--o{ listing
 seller ||--o{ listing

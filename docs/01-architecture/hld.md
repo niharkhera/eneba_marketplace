@@ -1,6 +1,6 @@
 # Phase 1 — High-Level Design (HLD)
 
-**Status:** DRAFT — awaiting approval (Gate 1) · **Scope:** Search · Product page · Cart (ADR-0007)
+**Status:** APPROVED (live) · **Scope:** Catalog · Search (+ trending) · Product page · Cart (ADR-0007)
 
 ## 1. Architecture style
 
@@ -34,7 +34,7 @@ Source: [`diagrams/hld-container.puml`](diagrams/hld-container.puml)
 |-----------|------|------|----------------|
 | Frontend SPA | React + TypeScript (Vite) | Vercel | Render Catalog/Search/Product/Cart views; call REST API; hold anonymous cart token |
 | Backend API | Go, REST, modular monolith | Render | Serve catalog, fuzzy search, product+listings, cart; validation; business rules |
-| Database | PostgreSQL + `pg_trgm` | Neon | Persist products, sellers, listings, activation_keys, carts, cart_items; trigram search index |
+| Database | PostgreSQL + `pg_trgm` | Neon | Persist products, sellers, listings, activation_keys, carts, cart_items, search_log; trigram search index |
 
 ## 6. Backend modules
 
@@ -42,7 +42,7 @@ Source: [`diagrams/hld-container.puml`](diagrams/hld-container.puml)
 |--------|------|---------------|
 | HTTP/router + middleware | CORS, request logging, error envelope, JSON | — |
 | Catalog | Product listing, filters, sorting | `GET /products`, `GET /filters` |
-| Search | Typo-tolerant/partial name search (`pg_trgm` similarity + `ILIKE`) | `GET /search` |
+| Search | Typo-tolerant/partial name search (`pg_trgm` similarity + `ILIKE`); logs each query and ranks trending terms by a time-decayed score (ADR-0018) | `GET /search`, `GET /search/trending` |
 | Product + Listings | Product detail, multi-seller listings | `GET /products/{productTag}`, `GET /products/{productTag}/listings` |
 | Cart | Anonymous cart (token), items, totals, stock checks | `POST /carts`, `GET/POST/PATCH/DELETE /carts/...` |
 
